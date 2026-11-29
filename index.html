@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>JSONPath Explorer</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <div><span class="eyebrow">JSONPATH WEB</span><h1>A little clarity for your JSON.</h1><p>Format, search, and explore. Everything stays in your browser.</p></div>
+    <button id="theme-toggle" type="button" aria-label="Switch to dark theme">Dark theme</button>
+  </header>
+  <main>
+    <div class="workspace">
+      <section class="pane" aria-labelledby="input-heading">
+        <div class="pane-header"><h2 id="input-heading">01 <span>Input</span></h2><span class="badge">JSON</span></div>
+        <div class="toolbar"><button id="format-btn" type="button" class="primary">Format</button><button id="minify-btn" type="button">Minify</button><button id="sample-btn" type="button">Sample</button><button id="clear-btn" type="button">Clear</button></div>
+        <label class="sr-only" for="json-input">JSON input</label>
+        <textarea id="json-input" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder='Paste JSON here, or try Sample…'></textarea>
+        <div id="validation-status" class="status" role="status" aria-live="polite">Paste JSON to get started.</div>
+      </section>
+      <section class="pane" aria-labelledby="tree-heading">
+        <div class="pane-header"><h2 id="tree-heading">02 <span>Explore</span></h2><span id="node-count" class="badge">0 nodes</span></div>
+        <div class="toolbar explorer-tools"><label class="sr-only" for="search-input">Search keys or values</label><input id="search-input" type="search" placeholder="Search keys or values…"><button id="expand-btn" type="button">Expand all</button><button id="collapse-btn" type="button">Collapse all</button></div>
+        <div id="search-status" class="search-status" role="status" aria-live="polite"></div>
+        <div id="tree-view" class="tree-view" aria-label="Interactive JSON viewer"><p class="empty">Your JSON, with room to explore.</p></div>
+      </section>
+    </div>
+    <section class="selection" aria-label="Selected JSON path">
+      <div class="path-wrap"><span class="eyebrow">SELECTED PATH</span><code id="selected-path">$</code></div>
+      <button id="copy-path-btn" type="button" disabled>Copy Path</button><button id="copy-value-btn" type="button" disabled>Copy Value</button>
+    </section>
+  </main>
+  <footer>Zero dependencies. Zero uploads. Just JSON.</footer>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
